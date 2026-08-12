@@ -1,0 +1,103 @@
+========================================================
+ TUTORIAL - CONVERSOR DE XML (NF-e) PARA TXT (NDD)
+========================================================
+
+O QUE ESSE PROGRAMA FAZ
+------------------------
+Ele le os arquivos XML de nota fiscal (NF-e) que estao na pasta "notas"
+e gera, para cada um, um arquivo de texto no padrao NDD.
+As saidas saem numeradas: nota1_ndd.txt, nota2_ndd.txt, nota3_ndd.txt...
+
+Voce NAO precisa renomear os XML nem rodar o programa um por um.
+Basta jogar os XML na pasta "notas" e rodar um unico comando.
+
+
+COMO A PASTA DEVE ESTAR ORGANIZADA
+------------------------
+C:\XML v2\
+    converter.py          <- o programa
+    notas\                <- pasta onde vao TODOS os XML
+        arquivo1.xml
+        arquivo2.xml
+        ...
+
+Ou seja:
+- O converter.py fica em  C:\XML v2
+- Os XML ficam dentro de  C:\XML v2\notas
+
+
+ANTES DE COMECAR (so na primeira vez)
+------------------------
+1) Ter o Python instalado no computador.
+   - Para testar, abra o PowerShell e digite:  python --version
+   - Se aparecer algo como "Python 3.x.x", esta tudo certo.
+   - Se der erro, instale o Python em: https://www.python.org/downloads/
+     (na instalacao, marque a opcao "Add Python to PATH").
+
+
+PASSO A PASSO
+------------------------
+1) Coloque TODOS os XML dentro da pasta:  C:\XML v2\notas
+
+2) Abra a pasta C:\XML v2 no Windows Explorer
+   (a pasta onde esta o converter.py, NAO a pasta notas).
+
+3) Abra o PowerShell JA dentro dessa pasta:
+   - Clique na barra de endereco do Explorer (onde mostra o caminho),
+     apague o que estiver escrito, digite  powershell  e aperte ENTER.
+   - Uma janela preta vai abrir ja apontando para a pasta certa.
+   (Voce vai ver algo como:  PS C:\XML v2> )
+
+4) Digite o comando abaixo e aperte ENTER:
+
+   python converter.py notas
+
+5) Pronto. O programa vai mostrar cada conversao, assim:
+
+   nota1  <-  2326080192...xml
+   nota2  <-  2326080192...xml
+   ...
+   Pronto! XX XML(s) convertidos.
+
+6) Os arquivos nota1_ndd.txt, nota2_ndd.txt... aparecem DENTRO
+   da pasta notas, junto com os XML.
+
+
+CONVERTER UM UNICO ARQUIVO (opcional)
+------------------------
+Se quiser converter apenas um XML especifico:
+
+   python converter.py notas\nota.xml
+
+Isso gera um arquivo chamado nota_ndd.txt na pasta notas.
+
+
+PROBLEMAS COMUNS
+------------------------
+* Apareceu "Uso:" com exemplos e nao converteu nada
+  -> Voce esqueceu de escrever  notas  no final.
+     Digite:  python converter.py notas
+
+* Apareceu "Nenhum arquivo XML encontrado na pasta"
+  -> Confira se os XML estao mesmo dentro da pasta notas.
+  -> Confira se os arquivos terminam mesmo em .xml.
+     Para ver as extensoes, digite no PowerShell:
+     Get-ChildItem notas | Group-Object Extension | Select-Object Name, Count
+
+* "python nao e reconhecido..."
+  -> O Python nao esta instalado ou nao foi adicionado ao PATH.
+     Reinstale marcando "Add Python to PATH".
+
+* Abriu o PowerShell na pasta errada
+  -> Ele precisa mostrar  PS C:\XML v2>  antes de rodar o comando.
+     Se estiver em outra pasta, feche e repita o passo 3.
+
+
+RESUMO RAPIDO
+------------------------
+1. Jogar os XML em  C:\XML v2\notas
+2. Abrir o PowerShell na pasta  C:\XML v2
+3. Rodar:  python converter.py notas
+4. Pegar os arquivos nota1_ndd.txt, nota2_ndd.txt... na pasta notas
+
+========================================================
