@@ -1,0 +1,6 @@
+@"
+notas/
+*.xml
+*_ndd.txt
+__pycache__/
+"@ | Out-File -Encoding utf8 .gitignore
